@@ -49,7 +49,10 @@ export function useRouteNavigation(routeOverride?: RouteLocationNormalizedLoaded
 /**
  * Loop up the component tree to find the innermost matched route record.
  */
-function findRouteRecord(routeRecords: RouteLocationMatched[], instance: ComponentInternalInstance) {
+function findRouteRecord(
+  routeRecords: RouteLocationMatched[],
+  instance: ComponentInternalInstance,
+) {
   for (let i = instance; i; i = i.parent!) {
     // Innermost route records go last.
     const routeRecord = routeRecords.findLast(r => r.components?.default === i.type)

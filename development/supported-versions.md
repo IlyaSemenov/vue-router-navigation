@@ -1,0 +1,8 @@
+# Supported versions
+
+How to change the supported versions of TypeScript, Vue, and vue-router.
+
+- State the minimum TypeScript version for consumers in the install section of the user documentation, and keep it in `devDependencies` as `typescript-6`, renamed after its major version: the package test type-checks its consumer with it and with the pinned `typescript`.
+
+- Declare the supported versions of Vue and vue-router in `peerDependencies` of `package.json`.
+  Do not declare `engines`: the package runs in the browser through the bundler of the application.

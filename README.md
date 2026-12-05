@@ -8,6 +8,10 @@
 npm install vue-router-navigation
 ```
 
+The package is published as ESM only.
+
+The type definitions require TypeScript 6.0 or newer.
+
 ## Use
 
 Given a set of nested `vue-router` pages, such as:
@@ -28,15 +32,9 @@ const { prefix } = useRouteNavigation()
 
 <template>
   <div>
-    <nuxt-link :href="prefix">
-      Order
-    </nuxt-link>
-    <nuxt-link :href="`${prefix}/details`">
-      Details
-    </nuxt-link>
-    <nuxt-link :href="`${prefix}/tracking`">
-      Tracking
-    </nuxt-link>
+    <nuxt-link :href="prefix">Order</nuxt-link>
+    <nuxt-link :href="`${prefix}/details`">Details</nuxt-link>
+    <nuxt-link :href="`${prefix}/tracking`">Tracking</nuxt-link>
   </div>
   <router-view />
 </template>
@@ -53,12 +51,8 @@ const { prefix } = useRouteNavigation()
 
 <template>
   <div>
-    <nuxt-link :href="`${prefix}/address`">
-      Address
-    </nuxt-link>
-    <nuxt-link :href="`${prefix}/billing`">
-      Billing
-    </nuxt-link>
+    <nuxt-link :href="`${prefix}/address`">Address</nuxt-link>
+    <nuxt-link :href="`${prefix}/billing`">Billing</nuxt-link>
   </div>
   <router-view />
 </template>
@@ -78,19 +72,13 @@ const { prefix, page } = useRouteNavigation()
 <template>
   <ul>
     <li :class="{ active: !page }">
-      <nuxt-link :href="prefix">
-        Order
-      </nuxt-link>
+      <nuxt-link :href="prefix">Order</nuxt-link>
     </li>
     <li :class="{ active: page === 'details' }">
-      <nuxt-link :href="`${prefix}/details`">
-        Details
-      </nuxt-link>
+      <nuxt-link :href="`${prefix}/details`">Details</nuxt-link>
     </li>
     <li :class="{ active: page === 'tracking' }">
-      <nuxt-link :href="`${prefix}/tracking`">
-        Tracking
-      </nuxt-link>
+      <nuxt-link :href="`${prefix}/tracking`">Tracking</nuxt-link>
     </li>
   </ul>
   <router-view />
