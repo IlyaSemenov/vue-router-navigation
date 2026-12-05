@@ -1,5 +1,22 @@
 # vue-router-navigation
 
+## 2.0.0
+
+### Major Changes
+
+- ff64cd8: Return readonly refs `prefix` and `page` from `useRouteNavigation()` instead of a reactive object, so that they stay reactive when destructured.
+
+### Minor Changes
+
+- 0d381ec: Publish the package as ESM only.
+- b2179ae: Add the `vue-router-navigation/nuxt` module, which auto-imports `useRouteNavigation()` reading the route of the Nuxt page.
+- 348936d: Support vue-router 5.
+
+### Patch Changes
+
+- 0d381ec: Export the `RouteNavigation` type, so that a module that returns the result of `useRouteNavigation` can emit its declarations.
+- aa68d4f: Fix an error when leaving a page that calls `useRouteNavigation()` while the page stays mounted, such as in `KeepAlive` or while the next page loads in `Suspense`.
+
 ## 1.2.1
 
 ### Patch Changes
