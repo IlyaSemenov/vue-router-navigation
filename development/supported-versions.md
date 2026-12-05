@@ -6,3 +6,6 @@ How to change the supported versions of TypeScript, Vue, and vue-router.
 
 - Declare the supported versions of Vue and vue-router in `peerDependencies` of `package.json`.
   Do not declare `engines`: the package runs in the browser through the bundler of the application.
+
+- Keep the newest supported major version of vue-router in `devDependencies` as `vue-router`, and each older one as an alias renamed after its major version, such as `vue-router-4`.
+  List every one of them in the package test, which runs and type-checks its consumer with each.

@@ -1,6 +1,8 @@
 {
   "extends": "@tsconfig/bun",
   "compilerOptions": {
+    // The package runs in the browser, and its tests mount apps into the DOM that `tests/dom.ts` registers.
+    "lib": ["ESNext", "DOM"],
     "types": ["bun"],
     "noUnusedLocals": true,
     "noUnusedParameters": true
