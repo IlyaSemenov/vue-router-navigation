@@ -2,11 +2,11 @@
 
 import { useOrderNavigation } from "../declarations/navigation.js"
 
-const prefix: string = useOrderNavigation().prefix
-const page: string | undefined = useOrderNavigation().page
+const prefix: string = useOrderNavigation().prefix.value
+const page: string | undefined = useOrderNavigation().page.value
 void prefix
 void page
 
 // @ts-expect-error The page is undefined on the page of the route component itself.
-const nestedPage: string = useOrderNavigation().page
+const nestedPage: string = useOrderNavigation().page.value
 void nestedPage

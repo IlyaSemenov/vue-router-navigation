@@ -1,6 +1,6 @@
 import { useRoute } from "nuxt/app"
 
-import type { RouteNavigation } from "../parse"
+import type { RouteNavigation } from "../route-navigation"
 import { useRouteNavigation as useRouteNavigationOfRoute } from "../route-navigation"
 
 /**

@@ -7,7 +7,7 @@ See the [Changesets documentation](https://github.com/changesets/changesets) for
 
 - Add one `.changeset/*.md` file for each independently releasable user-visible change.
 - Do not add changesets for internal refactors, maintenance, tests, or documentation changes that do not require a package release.
-- Choose the SemVer bump from the public contract: `patch` for backward-compatible fixes and `minor` for backward-compatible functionality.
+- Choose the SemVer bump from the public contract: `patch` for backward-compatible fixes, `minor` for backward-compatible functionality, and `major` for a change that breaks existing code.
 - Create `.changeset/<unique-name>.md` with this format:
 
 ```markdown

@@ -93,7 +93,15 @@ test("keeps the navigation of a kept-alive page left for another project", async
   const { page, reports } = await openPage("/app/kept/AL/settings")
 
   await navigate(page, "#other-project", "#navigation:text('/app/kept/BE')")
-  expect(await page.evaluate(() => (window as any).navigations)).toEqual({
+  const navigations = await page.evaluate(() =>
+    Object.fromEntries(
+      Object.entries((window as any).navigations).map(([key, { prefix, page }]: [string, any]) => [
+        key,
+        { prefix: prefix.value, page: page.value },
+      ]),
+    ),
+  )
+  expect(navigations).toEqual({
     "/app/kept/AL": { prefix: "/app/kept/AL", page: "settings" },
     "/app/kept/BE": { prefix: "/app/kept/BE", page: undefined },
   })

@@ -4,8 +4,10 @@ import { useRoute } from "vue-router"
 
 import { useRouteNavigation } from "./route-navigation"
 
-const navigation = useRouteNavigation()
-expectTypeOf(navigation.prefix).toEqualTypeOf<string>()
-expectTypeOf(navigation.page).toEqualTypeOf<string | undefined>()
+const { prefix, page } = useRouteNavigation()
+expectTypeOf(prefix.value).toEqualTypeOf<string>()
+expectTypeOf(page.value).toEqualTypeOf<string | undefined>()
+// @ts-expect-error The prefix ref is readonly.
+prefix.value = "/orders/123"
 
 useRouteNavigation(useRoute())

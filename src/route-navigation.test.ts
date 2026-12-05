@@ -6,7 +6,7 @@ import { createApp, defineComponent, h, KeepAlive, nextTick, onUnmounted, Suspen
 import type { Router, RouteRecordRaw, RouteRecordSingleView } from "vue-router"
 import { createMemoryHistory, createRouter, RouterView } from "vue-router"
 
-import type { RouteNavigation } from "./parse"
+import type { RouteNavigation } from "./route-navigation"
 import { useRouteNavigation } from "./route-navigation"
 
 let app: App | undefined
@@ -73,7 +73,7 @@ async function navigate(router: Router, path: string) {
 }
 
 function readNavigation() {
-  return { prefix: navigation?.prefix, page: navigation?.page }
+  return { prefix: navigation?.prefix.value, page: navigation?.page.value }
 }
 
 afterEach(() => {
@@ -94,6 +94,17 @@ test("follows navigation between the nested pages", async () => {
 
   await navigate(router, "/shop/orders/123")
   expect(readNavigation()).toEqual({ prefix: "/shop/orders/123", page: undefined })
+})
+
+test("updates destructured refs when the route params change", async () => {
+  const router = await mountRoutes(createShopRoutes(Order), "/shop/orders/123")
+  const { prefix, page } = navigation!
+
+  await navigate(router, "/shop/orders/456/details")
+  expect({ prefix: prefix.value, page: page.value }).toEqual({
+    prefix: "/shop/orders/456",
+    page: "details",
+  })
 })
 
 test("finds a lazy route component", async () => {

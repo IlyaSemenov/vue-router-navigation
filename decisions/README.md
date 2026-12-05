@@ -2,6 +2,10 @@
 
 Trade-offs between designs of vue-router-navigation: what each decision chose, the alternatives it weighed, their costs, and the other projects that chose an alternative.
 
+## API
+
+- [Navigation refs](api/navigation-refs.md): `useRouteNavigation` returns an object of readonly refs, which users can destructure, rather than a reactive object.
+
 ## Nuxt
 
 - [Nuxt module](nuxt/module.md): the Nuxt entry is a module that auto-imports the composable reading the route of the Nuxt page, rather than an entry that users import or a wrapper in each app.

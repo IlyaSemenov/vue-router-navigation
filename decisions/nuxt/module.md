@@ -10,7 +10,7 @@ export default defineNuxtConfig({
 ```
 
 ```ts
-const navigation = useRouteNavigation()
+const { prefix, page } = useRouteNavigation()
 ```
 
 The alternatives:

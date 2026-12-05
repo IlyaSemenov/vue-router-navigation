@@ -1,2 +1,2 @@
-export type { RouteNavigation } from "./parse"
-export * from "./route-navigation"
+export type { RouteNavigation } from "./route-navigation"
+export { useRouteNavigation } from "./route-navigation"

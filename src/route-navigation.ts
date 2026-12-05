@@ -1,27 +1,29 @@
-import type { ComponentInternalInstance, ConcreteComponent } from "vue"
-import { getCurrentInstance, reactive, watch } from "vue"
+import type { ComponentInternalInstance, ConcreteComponent, Ref } from "vue"
+import { computed, getCurrentInstance, shallowRef, watch } from "vue"
 import type { RouteLocationMatched, RouteLocationNormalizedLoaded } from "vue-router"
 import { useRoute } from "vue-router"
 
-import type { RouteNavigation } from "./parse"
 import { createRouteNavigation } from "./parse"
 
 /**
- * When called inside a parent route component, return the prefix and the immediately nested page of the route path.
+ * Object of readonly refs to the path prefix of a route component and the page nested under it, which `useRouteNavigation` returns.
+ */
+export interface RouteNavigation {
+  /** Ref to the path prefix of the route component, such as `/orders/123`. */
+  prefix: Readonly<Ref<string>>
+  /** Ref to the page nested under the route component, such as `details`. */
+  page: Readonly<Ref<string | undefined>>
+}
+
+/**
+ * When called inside a parent route component, return the prefix and the immediately nested page of the route path, as refs.
  *
  * For example, when:
  *
  * - the route path is `/orders/123/details/billing`
  * - called inside `[order_id].vue`
  *
- * it will return:
- *
- * ```
- * {
- *   prefix: "/orders/123",
- *   page: "details"
- * }
- * ```
+ * `prefix.value` will be `"/orders/123"`, and `page.value` will be `"details"`.
  *
  * Throws when called outside a route component.
  * When the route stops matching the component while it stays mounted, such as in `KeepAlive` or while the next page loads in `Suspense`, `prefix` and `page` keep their last values.
@@ -47,15 +49,19 @@ export function useRouteNavigation(routeOverride?: RouteLocationNormalizedLoaded
     return routeRecord && createRouteNavigation(route.path, routeRecord.path)
   }
 
-  const navigation = reactive(findNavigation()!)
+  const navigation = shallowRef(findNavigation()!)
   watch(findNavigation, nextNavigation => {
     // Keeps the last navigation while no matched record renders the component.
     if (nextNavigation) {
-      Object.assign(navigation, nextNavigation)
+      navigation.value = nextNavigation
     }
   })
 
-  return navigation
+  // Refs rather than a reactive object, so that destructuring keeps them reactive.
+  return {
+    prefix: computed(() => navigation.value.prefix),
+    page: computed(() => navigation.value.page),
+  }
 }
 
 /**

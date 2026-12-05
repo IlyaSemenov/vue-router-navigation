@@ -3,11 +3,11 @@
 import { useRouteNavigation as useImportedRouteNavigation } from "#imports"
 
 const navigation = useRouteNavigation()
-const prefix: string = navigation.prefix
-const page: string | undefined = navigation.page
+const prefix: string = navigation.prefix.value
+const page: string | undefined = navigation.page.value
 // @ts-expect-error The top page of the route component has no nested page.
-const requiredPage: string = navigation.page
+const requiredPage: string = navigation.page.value
 // @ts-expect-error The same through the import.
-const requiredImportedPage: string = useImportedRouteNavigation().page
+const requiredImportedPage: string = useImportedRouteNavigation().page.value
 
 export { page, prefix, requiredImportedPage, requiredPage }

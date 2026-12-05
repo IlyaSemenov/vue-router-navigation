@@ -8,8 +8,8 @@ import { useOrderNavigation } from "./navigation.ts"
 
 const Order = defineComponent({
   setup() {
-    const navigation = useOrderNavigation()
-    return () => h("nav", { "data-prefix": navigation.prefix, "data-page": navigation.page })
+    const { prefix, page } = useOrderNavigation()
+    return () => h("nav", { "data-prefix": prefix.value, "data-page": page.value })
   },
 })
 
