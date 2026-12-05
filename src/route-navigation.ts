@@ -1,5 +1,5 @@
-import type { ComponentInternalInstance } from "vue"
-import { getCurrentInstance, reactive, watchEffect } from "vue"
+import type { ComponentInternalInstance, ConcreteComponent } from "vue"
+import { getCurrentInstance, reactive, watch } from "vue"
 import type { RouteLocationMatched, RouteLocationNormalizedLoaded } from "vue-router"
 import { useRoute } from "vue-router"
 
@@ -22,6 +22,9 @@ import { createRouteNavigation } from "./parse"
  *   page: "details"
  * }
  * ```
+ *
+ * Throws when called outside a route component.
+ * When the route stops matching the component while it stays mounted, such as in `KeepAlive` or while the next page loads in `Suspense`, `prefix` and `page` keep their last values.
  */
 export function useRouteNavigation(routeOverride?: RouteLocationNormalizedLoaded): RouteNavigation {
   const instance = getCurrentInstance()
@@ -33,32 +36,47 @@ export function useRouteNavigation(routeOverride?: RouteLocationNormalizedLoaded
   // TODO: add dedicated Nuxt module.
   const route = routeOverride ?? useRoute()
 
-  const reactiveNavigation = reactive({} as unknown as RouteNavigation)
-  watchEffect(() => {
-    const routeRecord = findRouteRecord(route.matched, instance)
-    if (!routeRecord) {
-      throw new Error("useRouteNavigation() must be used inside a route component.")
+  const component = findRouteComponent(route.matched, instance)
+  if (!component) {
+    throw new Error("useRouteNavigation() must be used inside a route component.")
+  }
+
+  // Looks up records of this component only, since a layout above it can still match after the page is left.
+  const findNavigation = () => {
+    const routeRecord = findRouteRecord(route.matched, component)
+    return routeRecord && createRouteNavigation(route.path, routeRecord.path)
+  }
+
+  const navigation = reactive(findNavigation()!)
+  watch(findNavigation, nextNavigation => {
+    // Keeps the last navigation while no matched record renders the component.
+    if (nextNavigation) {
+      Object.assign(navigation, nextNavigation)
     }
-    const navigation = createRouteNavigation(route.path, routeRecord.path)
-    Object.assign(reactiveNavigation, navigation)
   })
 
-  return reactiveNavigation
+  return navigation
 }
 
 /**
- * Loop up the component tree to find the innermost matched route record.
+ * Finds the nearest component, among the component of `instance` and its ancestors, that the default view of a record of `routeRecords` renders.
  */
-function findRouteRecord(
+function findRouteComponent(
   routeRecords: RouteLocationMatched[],
   instance: ComponentInternalInstance,
 ) {
   for (let i = instance; i; i = i.parent!) {
-    // Innermost route records go last.
-    const routeRecord = routeRecords.findLast(r => r.components?.default === i.type)
-    if (routeRecord) {
-      return routeRecord
+    if (findRouteRecord(routeRecords, i.type)) {
+      return i.type
     }
   }
   return undefined
+}
+
+/**
+ * Finds the innermost record of `routeRecords` whose default view renders `component`.
+ */
+function findRouteRecord(routeRecords: RouteLocationMatched[], component: ConcreteComponent) {
+  // Innermost route records go last.
+  return routeRecords.findLast(r => r.components?.default === component)
 }
