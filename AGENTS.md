@@ -13,7 +13,7 @@ Follow the rules of its index.
 
 Read the relevant guide in [development/](development/README.md) before starting:
 
-- [supported-versions.md](development/supported-versions.md) before changing the supported versions of TypeScript, Vue, or vue-router.
+- [supported-versions.md](development/supported-versions.md) before changing the supported versions of TypeScript, Vue, vue-router, or Nuxt.
 - [user-documentation.md](development/user-documentation.md) before changing user documentation.
 
 Extend this guide only with stable, non-obvious conventions, architecture, contracts, workflows, and gotchas that most changes need; put those of one topic in a guide in development/, and list the guide in its index and above with the task that needs it.
@@ -78,4 +78,5 @@ Do not catalog files or restate information evident from their names and locatio
 - Run the `types` script when public types or TypeScript configuration change.
 - Run the `test` script when behavior changes.
 - Run the `test:package` script when package exports, declarations, the build configuration, or supported versions change; it builds the package first.
+- Run the `test:nuxt` script when the composable, the Nuxt module, its runtime, or the supported versions of Nuxt change; it builds the package first and needs Chromium, which `bunx playwright-core install chromium` installs.
 - Run `bun dedupe` after changing dependencies: the test workflow fails when `bun.lock` has duplicate versions.

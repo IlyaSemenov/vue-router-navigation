@@ -2,6 +2,10 @@
 
 Trade-offs between designs of vue-router-navigation: what each decision chose, the alternatives it weighed, their costs, and the other projects that chose an alternative.
 
+## Nuxt
+
+- [Nuxt module](nuxt/module.md): the Nuxt entry is a module that auto-imports the composable reading the route of the Nuxt page, rather than an entry that users import or a wrapper in each app.
+
 ## Testing
 
 - [Package tests on the sources](testing/package-tests-on-sources.md): the tests resolve the package name to `src/`, and a package test of its own checks the packed package as a consumer installs it, rather than every test on the built package.

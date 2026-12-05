@@ -32,9 +32,9 @@ const { prefix } = useRouteNavigation()
 
 <template>
   <div>
-    <nuxt-link :href="prefix">Order</nuxt-link>
-    <nuxt-link :href="`${prefix}/details`">Details</nuxt-link>
-    <nuxt-link :href="`${prefix}/tracking`">Tracking</nuxt-link>
+    <router-link :to="prefix">Order</router-link>
+    <router-link :to="`${prefix}/details`">Details</router-link>
+    <router-link :to="`${prefix}/tracking`">Tracking</router-link>
   </div>
   <router-view />
 </template>
@@ -51,8 +51,8 @@ const { prefix } = useRouteNavigation()
 
 <template>
   <div>
-    <nuxt-link :href="`${prefix}/address`">Address</nuxt-link>
-    <nuxt-link :href="`${prefix}/billing`">Billing</nuxt-link>
+    <router-link :to="`${prefix}/address`">Address</router-link>
+    <router-link :to="`${prefix}/billing`">Billing</router-link>
   </div>
   <router-view />
 </template>
@@ -72,13 +72,13 @@ const { prefix, page } = useRouteNavigation()
 <template>
   <ul>
     <li :class="{ active: !page }">
-      <nuxt-link :href="prefix">Order</nuxt-link>
+      <router-link :to="prefix">Order</router-link>
     </li>
     <li :class="{ active: page === 'details' }">
-      <nuxt-link :href="`${prefix}/details`">Details</nuxt-link>
+      <router-link :to="`${prefix}/details`">Details</router-link>
     </li>
     <li :class="{ active: page === 'tracking' }">
-      <nuxt-link :href="`${prefix}/tracking`">Tracking</nuxt-link>
+      <router-link :to="`${prefix}/tracking`">Tracking</router-link>
     </li>
   </ul>
   <router-view />
@@ -87,13 +87,14 @@ const { prefix, page } = useRouteNavigation()
 
 ## Nuxt
 
-For Nuxt, create `composables/router-navigation.ts`:
+Add the module to `nuxt.config.ts`:
 
 ```ts
-import { useRoute } from "nuxt/app"
-import { useRouteNavigation as useRouteNavigationBase } from "vue-router-navigation"
-
-export const useRouteNavigation = () => useRouteNavigationBase(useRoute())
+export default defineNuxtConfig({
+  modules: ["vue-router-navigation/nuxt"],
+})
 ```
 
-TODO: implement this as a Nuxt module.
+Then call `useRouteNavigation()` in pages and their components without importing it.
+
+_Do not import `useRouteNavigation` from `vue-router-navigation` in a Nuxt app: that version does not read the route that Nuxt provides to each page, and returns wrong values in Nuxt._

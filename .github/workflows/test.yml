@@ -40,6 +40,12 @@ jobs:
       - name: Build and test packed package
         run: bun run test:package
 
+      - name: Install Chromium
+        run: bunx playwright-core install --with-deps chromium
+
+      - name: Test Nuxt module
+        run: bun run test:nuxt
+
       - name: Typecheck package
         run: bun run types
 

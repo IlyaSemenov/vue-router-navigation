@@ -6,6 +6,6 @@
     }
   },
   "include": ["**/*.ts"],
-  // The package test type-checks its consumer fixtures against the packed package.
-  "exclude": ["package/fixtures"]
+  // The package test type-checks its consumer fixtures against the packed package, and the Nuxt test its apps with the types that Nuxt generates.
+  "exclude": ["package/fixtures", "nuxt/fixture", "nuxt/layer-app"]
 }

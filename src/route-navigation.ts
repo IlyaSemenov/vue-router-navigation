@@ -25,6 +25,8 @@ import { createRouteNavigation } from "./parse"
  *
  * Throws when called outside a route component.
  * When the route stops matching the component while it stays mounted, such as in `KeepAlive` or while the next page loads in `Suspense`, `prefix` and `page` keep their last values.
+ *
+ * @param routeOverride Route to read instead of the one that `useRoute()` of vue-router returns, such as the route that Nuxt provides to a page.
  */
 export function useRouteNavigation(routeOverride?: RouteLocationNormalizedLoaded): RouteNavigation {
   const instance = getCurrentInstance()
@@ -32,8 +34,6 @@ export function useRouteNavigation(routeOverride?: RouteLocationNormalizedLoaded
     throw new Error("useRouteNavigation() must be called during component setup()")
   }
 
-  // Hotfix for Nuxt compatibility.
-  // TODO: add dedicated Nuxt module.
   const route = routeOverride ?? useRoute()
 
   const component = findRouteComponent(route.matched, instance)
