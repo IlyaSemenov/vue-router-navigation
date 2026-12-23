@@ -13,6 +13,7 @@
         "@tsconfig/bun": "^1.0.12",
         "@types/bun": "^1.4.5",
         "changesets-release": "^2.4.1",
+        "npm-consumer": "^1.0.3",
         "nuxt": "^4.7.1",
         "oxfmt": "^0.81.0",
         "oxlint": "^1.96.0",
@@ -1113,6 +1114,8 @@
     "normalize-path": ["normalize-path@3.0.0", "", {}, "sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA=="],
 
     "nostics": ["nostics@1.4.0", "", {}, "sha512-WjXHOuNuzY3MPKOoCT2zL1Sa3cS2mOUe4o8F94JvBOH2cGfyNItbQmCb2pNHIxoodd5O+vtmmHq7PoSZVGgCHA=="],
+
+    "npm-consumer": ["npm-consumer@1.0.3", "", { "dependencies": { "semver": "^7.8.6" } }, "sha512-HoDVU7IP3CMcZp6tpKLqCeg8yL9NmP296f8KrsueulLKz54cJGM47APGqam8ejzoA5kwE4YHGDMlK0ED5Vf5Hg=="],
 
     "npm-run-path": ["npm-run-path@5.3.0", "", { "dependencies": { "path-key": "^4.0.0" } }, "sha512-ppwTtiJZq0O/ai0z7yfudtBpWIoxM8yE6nHi1X47eFR2EWORqfbu6CnPlNsjeN683eT0qG6H/Pyf9fCcvjnnnQ=="],
 

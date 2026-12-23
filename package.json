@@ -47,6 +47,7 @@
     "@tsconfig/bun": "^1.0.12",
     "@types/bun": "^1.4.5",
     "changesets-release": "^2.4.1",
+    "npm-consumer": "^1.0.3",
     "nuxt": "^4.7.1",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
